@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NETRANK — Связь без компромиссов</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#080d17;
+--panel:#131c2c;
+--accent:#60a5fa;
+--muted:#8b9bb4;
+--line:#253249;
+}
+html{color-scheme:dark}
+body{
+margin:0;
+background:var(--bg);
+color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:22px 18px;
+padding-top:calc(22px + env(safe-area-inset-top));
+}
+.logo{
+font-size:29px;
+font-weight:950;
+letter-spacing:-1.5px;
+color:var(--accent);
+}
+.version{
+font-size:10px;
+color:var(--muted);
+letter-spacing:2px;
+}
+main{
+max-width:760px;
+margin:auto;
+padding:0 16px 110px;
+}
+button,input,select,textarea{font:inherit}
+button{
+border:0;
+background:none;
+color:inherit;
+cursor:pointer;
+}
+button:active{opacity:.7}
+.primary{
+background:var(--accent);
+color:#081321;
+font-weight:800;
+padding:14px 18px;
+border-radius:12px;
+}
+.secondary{
+background:#1c293c;
+border:1px solid var(--line);
+padding:12px 15px;
+border-radius:12px;
+}
+.hero{
+background:linear-gradient(135deg,#1d4ed8,#172b55,#131c2c);
+padding:25px;
+border-radius:24px;
+margin:18px 0;
+}
+.hero h1{
+font-size:36px;
+letter-spacing:-2px;
+line-height:1;
+margin:18px 0;
+}
+.hero small{
+font-size:10px;
+letter-spacing:2px;
+}
+.hero p{
+font-size:14px;
+color:#d5e5ff;
+line-height:1.5;
+}
+h2{
+font-size:23px;
+letter-spacing:-.7px;
+margin:25px 0 15px;
+}
+.muted{
+color:var(--muted);
+font-size:13px;
+line-height:1.5;
+}
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+padding:17px;
+border-radius:17px;
+margin:12px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.tile{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+padding:18px;
+text-align:left;
+min-height:120px;
+}
+.tile span{
+display:block;
+color:var(--accent);
+font-size:28px;
+margin-bottom:15px;
+}
+.tile b{font-size:14px}
+.tile small{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-top:7px;
+}
+input,select,textarea{
+width:100%;
+background:#0d1523;
+color:#fff;
+border:1px solid #34445c;
+border-radius:11px;
+padding:14px;
+font-size:16px;
+}
+textarea{min-height:100px;resize:vertical}
+label{
+display:block;
+font-size:13px;
+color:var(--muted);
+margin:14px 0 7px;
+}
+.page{display:none}
+.page.active{display:block}
+.operator{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+padding:16px;
+margin:12px 0;
+}
+.operatorhead{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.mark{
+width:47px;
+height:47px;
+border-radius:13px;
+display:grid;
+place-items:center;
+color:white;
+font-weight:900;
+font-size:17px;
+flex-shrink:0;
+}
+.opinfo{flex:1}
+.opinfo b{font-size:17px}
+.opinfo small{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-top:5px;
+}
+.rating{
+font-size:17px;
+font-weight:800;
+color:var(--accent);
+}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:14px;
+}
+.actions button,.actions a{
+font-size:12px;
+padding:10px 12px;
+border-radius:9px;
+background:#202d42;
+color:#dce9ff;
+text-decoration:none;
+}
+.metrics{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:15px;
+}
+.metric{
+background:#0d1523;
+padding:12px;
+border-radius:10px;
+}
+.metric small{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-bottom:6px;
+}
+.metric b{font-size:15px}
+.result{
+font-size:32px;
+font-weight:900;
+color:var(--accent);
+margin:12px 0;
+}
+.review{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px;
+margin:10px 0;
+overflow-wrap:anywhere;
+}
+.review p{
+font-size:14px;
+line-height:1.5;
+white-space:pre-wrap;
+}
+.review small{color:var(--muted)}
+.stars{
+display:flex;
+gap:8px;
+margin:10px 0;
+}
+.stars button{
+font-size:30px;
+color:#46536a;
+padding:5px;
+}
+.stars button.on{color:#fbbf24}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+justify-content:space-around;
+background:#0e1624;
+border-top:1px solid var(--line);
+padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+z-index:10;
+}
+nav button{
+color:var(--muted);
+font-size:10px;
+}
+nav span{
+display:block;
+font-size:23px;
+margin-bottom:5px;
+}
+nav button.active{color:var(--accent)}
+.toast{
+display:none;
+position:fixed;
+bottom:100px;
+left:20px;
+right:20px;
+padding:15px;
+border-radius:12px;
+background:var(--accent);
+color:#081321;
+font-weight:700;
+z-index:50;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">NETRANK.</div>
+<div class="version">NETWORK INTELLIGENCE / 0.1</div>
+</div>
+<button onclick="showPage('settings')">⚙</button>
+</header>
+
+<main>
+
+<div class="panel">
+<label style="margin-top:0">Твой город</label>
+<select id="city" onchange="changeCity()">
+<option value="Уфа">Уфа · Башкортостан</option>
+<option value="Челябинск">Челябинск · Челябинская область</option>
+<option value="Москва">Москва</option>
+<option value="Санкт-Петербург">Санкт-Петербург</option>
+<option value="Казань">Казань · Татарстан</option>
+<option value="Екатеринбург">Екатеринбург</option>
+<option value="Новосибирск">Новосибирск</option>
+<option value="Самара">Самара</option>
+<option value="Пермь">Пермь</option>
+<option value="Краснодар">Краснодар</option>
+</select>
+</div>
+
+<section id="home" class="page active">
+
+<div class="hero">
+<small>INDEPENDENT NETWORK GUIDE</small>
+<h1>Связь без<br>компромиссов.</h1>
+<p>Сравнивай операторов, изучай тарифы и выбирай сеть под свои потребности.</p>
+<button class="primary" onclick="showPage('compare')">
+Сравнить операторов ↗
+</button>
+</div>
+
+<div class="grid">
+<button class="tile" onclick="showPage('compare')">
+<span>▥</span>
+<b>Сравнение</b>
+<small>Операторы и тарифы</small>
+</button>
+<button class="tile" onclick="showPage('match')">
+<span>◎</span>
+<b>Smart Match</b>
+<small>Подбор тарифа</small>
+</button>
+<button class="tile" onclick="showPage('reviews')">
+<span>☆</span>
+<b>Отзывы</b>
+<small>Оценки качества связи</small>
+</button>
+<button class="tile" onclick="showPage('calculator')">
+<span>₽</span>
+<b>Калькулятор</b>
+<small>Расходы на связь</small>
+</button>
+</div>
+
+<h2>Операторы твоего города</h2>
+<div id="homeOperators"></div>
+
+</section>
+
+<section id="compare" class="page">
+
+<h2>Сравнение операторов</h2>
+
+<label>Сортировка</label>
+<select id="sort" onchange="refresh()">
+<option value="name">По названию</option>
+<option value="rating">По локальным оценкам</option>
+<option value="price">По стоимости тарифа</option>
+</select>
+
+<label>Максимальная стоимость, ₽/мес.</label>
+<input id="maxPrice" type="number" min="0"
+placeholder="Без ограничений" oninput="refresh()">
+
+<p class="muted">
+Цены добавляются вручную после проверки.
+Отсутствующие данные не считаются нулевыми.
+</p>
+
+<div id="operators"></div>
+
+</section>
+
+<section id="match" class="page">
+
+<h2>Smart Match</h2>
+<p class="muted">
+Подбор по сохранённым тарифам твоего города.
+</p>
+
+<div class="panel">
+<label>Бюджет в месяц, ₽</label>
+<input id="budget" type="number" min="0" value="700">
+
+<label>Минимум интернета, ГБ</label>
+<input id="internet" type="number" min="0" value="30">
+
+<label>Минимум минут</label>
+<input id="minutesNeed" type="number" min="0" value="300">
+
+<button class="primary" style="margin-top:18px"
+onclick="findMatch()">Подобрать тариф</button>
+</div>
+
+<div id="matchResult"></div>
+
+</section>
+
+<section id="reviews" class="page">
+
+<h2>Отзывы о связи</h2>
+
+<p class="muted">
+Пока отзывы сохраняются только на твоём устройстве.
+Общая база пользователей ещё не подключена.
+</p>
+
+<div class="panel">
+<label>Оператор</label>
+<select id="reviewOperator"></select>
+
+<label>Общая оценка</label>
+<div id="stars" class="stars"></div>
+
+<label>Качество интернета</label>
+<select id="internetRating">
+<option value="5">Отличное</option>
+<option value="4">Хорошее</option>
+<option value="3">Среднее</option>
+<option value="2">Плохое</option>
+<option value="1">Очень плохое</option>
+</select>
+
+<label>Качество звонков</label>
+<select id="callRating">
+<option value="5">Отличное</option>
+<option value="4">Хорошее</option>
+<option value="3">Среднее</option>
+<option value="2">Плохое</option>
+<option value="1">Очень плохое</option>
+</select>
+
+<label>Твой отзыв</label>
+<textarea id="reviewText" maxlength="1000"
+placeholder="Расскажи о своём опыте..."></textarea>
+
+<button class="primary" style="margin-top:15px"
+onclick="addReview()">Сохранить отзыв</button>
+</div>
+
+<h2>Отзывы в выбранном городе</h2>
+<div id="reviewList"></div>
+
+</section>
+
+<section id="calculator" class="page">
+
+<h2>Калькулятор расходов</h2>
+
+<div class="panel">
+<label>Текущий тариф, ₽/мес.</label>
+<input id="oldPrice" type="number" min="0"
+value="800" oninput="calculate()">
+
+<label>Новый тариф, ₽/мес.</label>
+<input id="newPrice" type="number" min="0"
+value="500" oninput="calculate()">
+
+<label>Количество SIM-карт</label>
+<input id="simCount" type="number" min="1"
+value="1" oninput="calculate()">
+</div>
+
+<div class="panel">
+<div class="muted">Разница расходов за месяц</div>
+<div class="result" id="monthly">300 ₽</div>
+<div class="muted">Разница расходов за год</div>
+<div class="result" id="yearly">3 600 ₽</div>
+</div>
+
+</section>
+
+<section id="tariffs" class="page">
+
+<h2>Добавить тариф</h2>
+
+<p class="muted">
+Указывай данные из официального сайта оператора.
+Записи сохраняются локально.
+</p>
+
+<div class="panel">
+
+<label>Оператор</label>
+<select id="tariffOperator"></select>
+
+<label>Название тарифа</label>
+<input id="tariffName" maxlength="100"
+placeholder="Название">
+
+<label>Цена в месяц, ₽</label>
+<input id="tariffPrice" type="number" min="0">
+
+<label>Интернет, ГБ</label>
+<input id="tariffGB" type="number" min="0">
+
+<label>Минуты</label>
+<input id="tariffMinutes" type="number" min="0">
+
+<label>Ссылка на официальный источник</label>
+<input id="tariffSource" type="url"
+placeholder="https://...">
+
+<button class="primary" style="margin-top:15px"
+onclick="addTariff()">Сохранить тариф</button>
+
+</div>
+
+<h2>Сохранённые тарифы</h2>
+<div id="tariffList"></div>
+
+</section>
+
+<section id="settings" class="page">
+
+<h2>Настройки</h2>
+
+<div class="panel">
+<b>NETRANK 0.1</b>
+<p class="muted">Independent Network Guide</p>
+<p>Стоимость использования: 0 ₽</p>
+<p>Хранение данных: локальное</p>
+</div>
+
+<button class="secondary"
+onclick="showPage('tariffs')">Управление тарифами</button>
+
+<button class="secondary"
+onclick="exportData()">Экспорт данных</button>
+
+<h2>О проекте</h2>
+<p class="muted">
+NETRANK — независимый сервис сравнения мобильной
+связи. Не связан с операторами. Оценки отражают
+субъективный опыт пользователей и не являются
+официальными измерениями покрытия.
+</p>
+
+</section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<nav>
+<button class="active" data-page="home"
+onclick="showPage('home')"><span>⌂</span>Главная</button>
+
+<button data-page="compare"
+onclick="showPage('compare')"><span>▥</span>Сравнение</button>
+
+<button data-page="match"
+onclick="showPage('match')"><span>◎</span>Подбор</button>
+
+<button data-page="reviews"
+onclick="showPage('reviews')"><span>☆</span>Отзывы</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const operators=[
+{id:'mts',name:'МТС',color:'#e63946',mark:'М',
+site:'https://mts.ru/'},
+{id:'megafon',name:'МегаФон',color:'#16a34a',mark:'МФ',
+site:'https://megafon.ru/'},
+{id:'beeline',name:'Билайн',color:'#a97800',mark:'Б',
+site:'https://beeline.ru/'},
+{id:'t2',name:'T2',color:'#6941c6',mark:'T2',
+site:'https://t2.ru/'},
+{id:'yota',name:'Yota',color:'#0284c7',mark:'Y',
+site:'https://yota.ru/'}
+];
+
+function read(key,fallback){
+try{
+return JSON.parse(localStorage.getItem(key))??fallback;
+}catch{return fallback}
+}
+
+function save(key,value){
+try{
+localStorage.setItem(key,JSON.stringify(value));
+return true;
+}catch{
+notify('Не удалось сохранить данные');
+return false;
+}
+}
+
+let city=read('netrank_city','Уфа');
+let reviews=read('netrank_reviews',[]);
+let tariffs=read('netrank_tariffs',[]);
+let rating=0;
+let toastTimer;
+
+function notify(message){
+$('toast').textContent=message;
+$('toast').style.display='block';
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{
+$('toast').style.display='none';
+},2500);
+}
+
+function element(tag,text,className){
+const el=document.createElement(tag);
+if(text!==undefined)el.textContent=text;
+if(className)el.className=className;
+return el;
+}
+
+function button(text,fn,className){
+const b=element('button',text,className);
+b.onclick=fn;
+return b;
+}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.toggle('active',p.id===id);
+});
+document.querySelectorAll('nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===id);
+});
+window.scrollTo(0,0);
+}
+
+function changeCity(){
+city=$('city').value;
+save('netrank_city',city);
+$('matchResult').replaceChildren();
+refresh();
+}
+
+function money(value){
+return Number(value).toLocaleString('ru-RU')+' ₽';
+}
+
+function cityReviews(id){
+return reviews.filter(r=>
+r.city===city&&r.operator===id);
+}
+
+function average(id,key='rating'){
+const list=cityReviews(id);
+if(!list.length)return null;
+return list.reduce((sum,r)=>sum+Number(r[key]),0)/list.length;
+}
+
+function cityTariffs(id){
+return tariffs.filter(t=>
+t.city===city&&t.operator===id);
+}
+
+function cheapest(id){
+const list=cityTariffs(id);
+if(!list.length)return null;
+return Math.min(...list.map(t=>t.price));
+}
+
+function metric(label,value){
+const box=element('div',undefined,'metric');
+box.append(element('small',label),element('b',value));
+return box;
+}
+
+function operatorCard(op){
+const card=element('div',undefined,'operator');
+const head=element('div',undefined,'operatorhead');
+const mark=element('div',op.mark,'mark');
+mark.style.background=op.color;
+
+const info=element('div',undefined,'opinfo');
+const count=cityReviews(op.id).length;
+
+info.append(
+element('b',op.name),
+element('small',city+' · '+count+' локальных отзывов')
+);
+
+const score=average(op.id);
+head.append(mark,info,element(
+'div',score===null?'—':score.toFixed(1)+'/5','rating'
+));
+
+const metrics=element('div',undefined,'metrics');
+const price=cheapest(op.id);
+const internet=average(op.id,'internet');
+const calls=average(op.id,'calls');
+
+metrics.append(
+metric('Тарифы',price===null?'Нет данных':'от '+money(price)),
+metric('Интернет',internet===null?'Нет оценок':internet.toFixed(1)+'/5'),
+metric('Звонки',calls===null?'Нет оценок':calls.toFixed(1)+'/5'),
+metric('Покрытие','Нет измерений')
+);
+
+const actions=element('div',undefined,'actions');
+
+const link=element('a','Официальный сайт');
+link.href=op.site;
+link.target='_blank';
+link.rel='noopener noreferrer';
+
+actions.append(
+link,
+button('Оставить отзыв',()=>{
+$('reviewOperator').value=op.id;
+showPage('reviews');
+}),
+button('Добавить тариф',()=>{
+$('tariffOperator').value=op.id;
+showPage('tariffs');
+})
+);
+
+card.append(head,metrics,actions);
+return card;
+}
+
+function renderOperators(){
+$('homeOperators').replaceChildren();
+$('operators').replaceChildren();
+
+operators.forEach(op=>{
+$('homeOperators').append(operatorCard(op));
+});
+
+let list=operators.slice();
+const max=$('maxPrice').value;
+
+if(max!==''){
+list=list.filter(op=>{
+const price=cheapest(op.id);
+return price!==null&&price<=Number(max);
+});
+}
+
+const sort=$('sort').value;
+
+if(sort==='rating'){
+list.sort((a,b)=>
+(average(b.id)??-1)-(average(a.id)??-1));
+}else if(sort==='price'){
+list.sort((a,b)=>
+(cheapest(a.id)??Infinity)-(cheapest(b.id)??Infinity));
+}else{
+list.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+}
+
+list.forEach(op=>{
+$('operators').append(operatorCard(op));
+});
+
+if(!list.length){
+$('operators').append(element(
+'p','Нет подтверждённых тарифов по заданным условиям.','muted'
+));
+}
+}
+
+function renderStars(){
+$('stars').replaceChildren();
+for(let i=1;i<=5;i++){
+const star=button(i<=rating?'★':'☆',()=>{
+rating=i;
+renderStars();
+},i<=rating?'on':'');
+star.setAttribute('aria-label','Оценка '+i);
+$('stars').append(star);
+}
+}
+
+function addReview(){
+const text=$('reviewText').value.trim();
+
+if(!rating){
+notify('Выбери оценку');
+return;
+}
+if(text.length<10){
+notify('Напиши минимум 10 символов');
+return;
+}
+
+const review={
+id:Date.now().toString(),
+city,
+operator:$('reviewOperator').value,
+rating,
+internet:Number($('internetRating').value),
+calls:Number($('callRating').value),
+text,
+date:new Date().toISOString()
+};
+
+const updated=[review,...reviews];
+
+if(!save('netrank_reviews',updated))return;
+
+reviews=updated;
+$('reviewText').value='';
+rating=0;
+renderStars();
+refresh();
+notify('Отзыв сохранён на устройстве');
+}
+
+function renderReviews(){
+$('reviewList').replaceChildren();
+
+const list=reviews.filter(r=>r.city===city);
+
+if(!list.length){
+$('reviewList').append(element(
+'p','В этом городе пока нет локальных отзывов.','muted'
+));
+return;
+}
+
+list.forEach(r=>{
+const card=element('div',undefined,'review');
+const op=operators.find(o=>o.id===r.operator);
+
+card.append(
+element('b',(op?.name||r.operator)+' · '+r.rating+'/5'),
+element('p',r.text),
+element('small',
+'Интернет: '+r.internet+'/5 · Звонки: '+r.calls+'/5'),
+element('p',new Date(r.date).toLocaleDateString('ru-RU'),'muted'),
+button('Удалить',()=>{
+if(!confirm('Удалить отзыв?'))return;
+const updated=reviews.filter(x=>x.id!==r.id);
+if(save('netrank_reviews',updated)){
+reviews=updated;
+refresh();
+}
+},'secondary')
+);
+
+$('reviewList').append(card);
+});
+}
+
+function addTariff(){
+const name=$('tariffName').value.trim();
+const fields=['tariffPrice','tariffGB','tariffMinutes'];
+
+if(!name||fields.some(id=>
+$(id).value===''||
+!Number.isFinite(Number($(id).value))||
+Number($(id).value)<0)){
+notify('Заполни все параметры тарифа');
+return;
+}
+
+const operator=$('tariffOperator').value;
+const op=operators.find(o=>o.id===operator);
+let source;
+
+try{
+source=new URL($('tariffSource').value);
+const domain=new URL(op.site).hostname;
+if(source.protocol!=='https:'||
+!(source.hostname===domain||
+source.hostname.endsWith('.'+domain))){
+throw Error();
+}
+}catch{
+notify('Укажи HTTPS-ссылку на сайт оператора');
+return;
+}
+
+const tariff={
+id:Date.now().toString(),
+city,
+operator,
+name,
+price:Number($('tariffPrice').value),
+gb:Number($('tariffGB').value),
+minutes:Number($('tariffMinutes').value),
+source:source.href,
+date:new Date().toISOString()
+};
+
+const updated=[tariff,...tariffs];
+
+if(!save('netrank_tariffs',updated))return;
+
+tariffs=updated;
+$('tariffName').value='';
+fields.forEach(id=>$(id).value='');
+$('tariffSource').value='';
+refresh();
+notify('Тариф сохранён');
+}
+
+function tariffCard(t,editable=false){
+const card=element('div',undefined,'panel');
+const op=operators.find(o=>o.id===t.operator);
+
+card.append(
+element('b',(op?.name||t.operator)+' — '+t.name),
+element('div',money(t.price)+'/мес.','result'),
+element('p',t.gb+' ГБ · '+t.minutes+' минут'),
+element('p','Добавлено: '+new Date(t.date).toLocaleDateString('ru-RU'),'muted')
+);
+
+const link=element('a','Проверить источник');
+link.href=t.source;
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.style.color='#60a5fa';
+card.append(link);
+
+if(editable){
+const actions=element('div',undefined,'actions');
+actions.append(button('Удалить',()=>{
+if(!confirm('Удалить тариф?'))return;
+const updated=tariffs.filter(x=>x.id!==t.id);
+if(save('netrank_tariffs',updated)){
+tariffs=updated;
+refresh();
+}
+}));
+card.append(actions);
+}
+
+return card;
+}
+
+function renderTariffs(){
+$('tariffList').replaceChildren();
+const list=tariffs.filter(t=>t.city===city);
+list.forEach(t=>$('tariffList').append(tariffCard(t,true)));
+if(!list.length){
+$('tariffList').append(element(
+'p','Тарифы ещё не добавлены.','muted'
+));
+}
+}
+
+function findMatch(){
+const budget=Number($('budget').value);
+const gb=Number($('internet').value);
+const minutes=Number($('minutesNeed').value);
+
+$('matchResult').replaceChildren();
+
+if([budget,gb,minutes].some(v=>!Number.isFinite(v)||v<0)){
+notify('Проверь параметры');
+return;
+}
+
+const matches=tariffs.filter(t=>
+t.city===city&&
+t.price<=budget&&
+t.gb>=gb&&
+t.minutes>=minutes
+).sort((a,b)=>a.price-b.price);
+
+if(!matches.length){
+$('matchResult').append(element(
+'p','Нет подходящих тарифов в сохранённой базе. Добавь актуальные предложения операторов.','muted'
+));
+$('matchResult').append(button(
+'Добавить тариф',()=>showPage('tariffs'),'primary'
+));
+return;
+}
+
+matches.forEach(t=>{
+$('matchResult').append(tariffCard(t));
+});
+}
+
+function calculate(){
+const old=Math.max(0,Number($('oldPrice').value)||0);
+const next=Math.max(0,Number($('newPrice').value)||0);
+const count=Math.max(1,Math.floor(Number($('simCount').value)||1));
+const difference=(old-next)*count;
+
+$('monthly').textContent=money(difference);
+$('yearly').textContent=money(difference*12);
+}
+
+function exportData(){
+const blob=new Blob([
+JSON.stringify({reviews,tariffs},null,2)
+],{type:'application/json'});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='netrank-backup.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function refresh(){
+renderOperators();
+renderReviews();
+renderTariffs();
+}
+
+for(const id of ['reviewOperator','tariffOperator']){
+operators.forEach(op=>{
+const option=element('option',op.name);
+option.value=op.id;
+$(id).append(option);
+});
+}
+
+$('city').value=city;
+if(!$('city').value){
+city='Уфа';
+$('city').value=city;
+}
+
+renderStars();
+calculate();
+refresh();
+</script>
+
+</body>
+</html>
